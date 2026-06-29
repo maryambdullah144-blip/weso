@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A MEMORY FOR WESO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&family=Amiri&family=Cinzel:wght@600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --main-pink: #f4d6dc; 
+            --dark-pink: #b87383; 
+            --lux-gold: #d4af37;
+            --soft-white: #fbf8f8; 
+            --text-color: #4a3b3d; 
+            --card-bg: #ffffff; 
+            --bg-gradient: radial-gradient(circle at 50% 50%, #f7e1e5 0%, transparent 80%); 
+        }
+        
+        [data-theme="dark"] {
+            --soft-white: #1a1516;
+            --text-color: #f3e9ea;
+            --card-bg: #292022;
+            --bg-gradient: radial-gradient(circle at 50% 50%, #3d282c 0%, transparent 80%);
+        }
+
+        body, html { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background-color: var(--soft-white); color: var(--text-color); overflow-x: hidden; scroll-behavior: smooth; transition: background-color 0.3s, color 0.3s; }
+        .bg-stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-gradient); z-index: -1; transition: background 0.3s; }
+        
+        #password-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--main-pink); display: flex; justify-content: center; align-items: center; z-index: 10000; }
+        .pass-box { 
+            background: var(--card-bg); 
+            padding: 40px 30px; 
+            border-radius: 30px; 
+            text-align: center; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1); 
+            width: 85%; 
+            max-width: 400px;
+            opacity: 0;
+            transform: scale(0.7);
+            animation: unfoldBox 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes unfoldBox { to { opacity: 1; transform: scale(1); } }
+
+        .typewriter-text {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 2px solid var(--dark-pink);
+            white-space: nowrap;
+            margin: 0 auto;
+            width: 0;
+            animation: typing 2.5s steps(35, end) 0.8s forwards, blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--dark-pink); } }
+
+        input[type="password"] { padding: 14px; border: 2px solid var(--main-pink); border-radius: 15px; text-align: center; width: 80%; margin: 25px 0; font-size: 1rem; color: var(--text-color); background: var(--soft-white); transition: 0.3s; }
+        input[type="password"]:focus { outline: none; border-color: var(--dark-pink); }
+        .btn-style { background: var(--dark-pink); color: white; border: none; padding: 15px 35px; border-radius: 30px; cursor: pointer; font-weight: 600; letter-spacing: 1px; transition: 0.3s; box-shadow: 0 4px 15px rgba(184, 115, 131, 0.3); }
+        .btn-style:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(184, 115, 131, 0.5); }
+
+        .header { text-align: center; padding: 70px 20px 30px; }
+        .header h1 { font-family: 'Dancing Script', cursive; font-size: 3.8rem; color: var(--dark-pink); margin: 10px 0 0 0; }
+        .header h2 { font-size: 1.2rem; letter-spacing: 4px; color: #aaa; margin: 0; }
+        
+        #intro-msg { 
+            padding: 0 30px; 
+            text-align: center; 
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            font-size: 1.15rem; 
+            color: var(--text-color); 
+            margin-bottom: 50px; 
+            opacity: 0; 
+            transform: translateY(20px);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+            line-height: 1.8; 
+        }
+
+        .stack-container { position: relative; width: 280px; height: 380px; margin: 30px auto 50px; clear: both; }
+        .media-item { position: absolute; width: 100%; height: 100%; object-fit: cover; border: 10px solid var(--card-bg); border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.08); cursor: pointer; transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; max-width: 500px; margin: 0 auto; clear: both; }
+        .card { background: var(--card-bg); padding: 18px; border-radius: 20px; text-align: center; font-size: 0.9rem; font-weight: 600; box-shadow: 0 6px 15px rgba(0,0,0,0.02); transition: 0.3s; color: var(--text-color); border: 1px solid rgba(184, 115, 131, 0.1); }
+        
+        .timer-card { 
+            grid-column: span 2; 
+            background: var(--card-bg); 
+            padding: 25px 15px; 
+            border-radius: 25px; 
+            border: 1px solid rgba(184, 115, 131, 0.2);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+        
+        #timer { 
+            margin-top: 20px; 
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .time-box {
+            background: var(--soft-white);
+            border: 1px solid var(--main-pink);
+            padding: 12px 8px;
+            border-radius: 14px;
+            min-width: 65px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .time-box .num {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark-pink);
+        }
+        .time-box .lbl {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-top: 3px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .letter-paper { display: none; background: var(--card-bg); padding: 30px; margin: 30px auto; border-radius: 20px; text-align: right; direction: rtl; font-family: 'Amiri', serif; line-height: 2.2; font-size: 1.2rem; width: 85%; box-shadow: 0 15px 40px rgba(0,0,0,0.04); white-space: pre-line; border-right: 5px solid var(--dark-pink); color: var(--text-color); }
+        .footer { text-align: center; padding: 60px 20px 90px; clear: both; }
+        .final-video { width: 90%; max-width: 500px; border-radius: 20px; border: 8px solid var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .glow-love { font-family: 'Dancing Script'; font-size: 3.8rem; color: var(--dark-pink); margin: 50px 0; text-align: center; }
+        .signature { font-size: 1.1rem; color: #bbb; display: block; margin-top: 5px; }
+
+        .theme-toggle-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            transition: transform 0.2s;
+        }
+        .theme-toggle-btn:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+    <div class="bg-stars"></div>
+    
+    <div id="password-screen">
+        <div class="pass-box">
+            <div style="overflow: hidden; max-width: 100%;">
+                <p class="typewriter-text" style="color:var(--dark-pink); font-family: 'Cairo'; font-weight:bold; margin: 0 auto; font-size:0.95rem;">"اكتبي التاريخ اللي بدأ فيه أجمل عمر في الدنيا.. ✨🎂"</p>
+            </div>
+            <input type="password" id="passInput" placeholder="YYYY">
+            <br><button onclick="checkPass()" class="btn-style">Unlock Our World</button>
+        </div>
+    </div>
+
+    <button class="theme-toggle-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+
+    <div id="main-content" style="display:none;">
+        <header class="header">
+            <h2>A MEMORY FOR</h2>
+            <h1>WESO</h1>
+        </header>
+
+        <div id="intro-msg">
+            Since our minds sometimes fade and memories lose their focus, I'm leaving this here for You. A forever piece of us that time can't blur.🫂💖
+        </div>
+
+        <div class="stack-container" id="mediaStack">
+            <img src="p16.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p15.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p14.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p13.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p12.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p11.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p10.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p9.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p8.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p7.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p6.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p5.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p4.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p3.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p2.jpg" class="media-item" onclick="moveItem(this)">
+            <img src="p1.jpg" class="media-item" onclick="moveItem(this)">
+        </div>
+
+        <div style="text-align:center; margin: 40px 0; clear: both;">
+            <button class="btn-style" id="playBtn">Play Our Song 🎵</button>
+            <audio id="bgSong" src="music.mp3" loop></audio>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card" id="yearsCard">11 Years Together 🌸</div>
+            <div class="card">Year we met "2015" 🤝</div>
+            <div class="timer-card">
+                <span style="font-size: 0.85rem; color: #998a8c; font-weight: 600; letter-spacing: 0.5px;">TIME SINCE WE MET (3/9/2015)</span>
+                <div id="timer">
+                    <div class="time-box"><span class="num" id="days">00</span><span class="lbl">Days</span></div>
+                    <div class="time-box"><span class="num" id="hours">00</span><span class="lbl">Hrs</span></div>
+                    <div class="time-box"><span class="num" id="minutes">00</span><span class="lbl">Min</span></div>
+                    <div class="time-box"><span class="num" id="seconds">00</span><span class="lbl">Sec</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 50px 0; clear: both;">
+            <img src="note.jpg" style="width:85%; max-width:450px; border-radius:20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+        </div>
+
+        <div style="text-align:center; margin: 50px 0; clear: both;">
+            <div style="font-size: 2.2rem; cursor:pointer; font-family: 'Playfair Display', serif; color: var(--dark-pink);" onclick="showLetter()"> ✨ message for you 🌚 ✨ </div>
+            <div class="letter-paper" id="letter">
+                لو وصلتي للرسالة دي…
+فـ غالبًا انتي فضولية أوي 😔💖
+أو يمكن بتحبيني أكتر ما بتقولي… ويمكن الاتنين مع بعض فعلًا 🫂✨
+
+بس بجد…
+أنا عمري ما عرفت أشرحلك إنتِ بالنسبالي إيه.
+وكل مرة بحاول أوصف إحساسي ناحيتك، بحس إن الكلام أقل بكتير من اللي جوايا.
+
+إنتِ مش مجرد شخص بحبه…
+إنتِ المكان اللي بروحله لما الدنيا تبقا تقيلة عليا 🌍🤍
+إنتِ الهدوء بعد الزحمة، والراحة بعد التعب، والسبب اللي بيخليني أعدّي أيام كتير كانت هتبقا أصعب من غيرك.
+
+كل حاجة بقت ليها معنى عشان إنتِ موجودة فيها…
+الأغاني 🎶
+الصور 📸
+الضحك 😂
+حتى الزعل بينا…
+كل التفاصيل الصغيرة اللي ممكن الناس تنساها، أنا بفتكرك بيها.
+
+بفتكر طريقتك في الكلام…
+ضحكتك اللي عمري ما مليت منها 🥹💕
+نظراتك…
+الصور العشوائية…
+حتى اللحظات اللي كنا ساكتين فيها، كانت عندي أحلى من كلام ناس كتير.
+
+ويمكن أكتر حاجة مطمناني جوايا…
+إن مهما الوقت جري ⏳
+ومهما الدنيا غيرت فينا حاجات،
+لسه إنتِ أول شخص بييجي في بالي لما أبقا مبسوطة، ولما أبقا تعبانة، ولما يحصل أي حاجة حلوة أو وحشة.
+
+أنا عملت الموقع ده عشان كنت خايفة الأيام تسرق مننا الذكريات 🥺
+فـ حبيت أسيبلك مكان صغير…
+مكان فيه كل حاجة حلوة بينا 💖
+مكان كل ما تفتحيه تحسي إن في حد بيحبك بصدق فعلًا…
+مش حب كلام وخلاص،
+حب مطمن، هادي، حقيقي.
+
+ولو في يوم الدنيا بقت صعبة عليكي…
+أو حسيتِ إنك تايهة شوية،
+ارجعي هنا 🌸
+هتلاقيني مستنيكي في كل صورة، وكل فيديو، وكل ثانية في العداد… وفي كل حرف اتكتب مخصوص عشانك.
+
+ويمكن إنتِ متعرفيش ده…
+بس وجودك فرق معايا أكتر ما تتخيلي 🤍
+إنتِ خليتي حاجات كتير جوايا أهدى وأحسن وأجمل.
+
+وأنا فعلًا بشكر ربنا كل يوم إنه كتبلي أعرفك 💫
+
+love you forever, Señorita 💖🫂
+            </div>
+        </div>
+
+        <div class="glow-love">
+            love you
+            <span class="signature">Señorita</span>
+        </div>
+
+        <footer class="footer">
+            <video src="final_video.mp4" class="final-video" controls poster="final.jpg"></video>
+            <p style="font-family:'Amiri'; color:var(--dark-pink); margin-top:25px; font-size: 1.3rem;">"أنتِ الشاهد الأجمل على كل سنين عمري."</p>
+        </footer>
+    </div>
+
+    <script>
+        function checkPass() { 
+            if(document.getElementById('passInput').value === "2009") { 
+                document.getElementById('password-screen').style.display = 'none'; 
+                document.getElementById('main-content').style.display = 'block'; 
+                
+                setTimeout(() => {
+                    const msg = document.getElementById('intro-msg');
+                    msg.style.opacity = '1';
+                    msg.style.transform = 'translateY(0)';
+                }, 100);
+            } else { 
+                alert("Wrong!"); 
+            } 
+        }
+        
+        function moveItem(el) { el.style.transform = "translateX(120%) rotate(30deg)"; el.style.opacity = "0"; setTimeout(() => { el.parentElement.prepend(el); el.style.transform = "translateX(0) rotate(0)"; el.style.opacity = "1"; }, 600); }
+
+        function updateTimer() {
+            const diff = new Date() - new Date(2015, 8, 3, 0, 0, 0);
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff/3600000)%24);
+            const m = Math.floor((diff/60000)%60);
+            const s = Math.floor((diff/1000)%60);
+            
+            document.getElementById("days").innerText = d < 10 ? '0' + d : d;
+            document.getElementById("hours").innerText = h < 10 ? '0' + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? '0' + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? '0' + s : s;
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        const audio = document.getElementById('bgSong');
+        document.getElementById('playBtn').onclick = () => { audio.paused ? audio.play() : audio.pause(); };
+        function showLetter() { const l = document.getElementById('letter'); l.style.display = 'block'; l.scrollIntoView({ behavior: 'smooth' }); }
+
+        function toggleTheme() {
+            const body = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                btn.innerHTML = '☀️';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btn.innerHTML = '🌙';
+            }
+        }
+    </script>
+</body>
+</html>
